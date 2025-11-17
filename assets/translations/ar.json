@@ -1,0 +1,18 @@
+{
+  "real_time_sensor": "بيانات المستشعر",
+  "temperature": "درجة الحرارة",
+  "humidity": "الرطوبة",
+  "device_time": "وقت الجهاز: {time}",
+  "last_update": "آخر تحديث: {time}",
+  "no_initial_data": "لم يتم العثور على بيانات أولية. في انتظار التحديثات...",
+  "connection_timed_out": "انتهت مهلة الاتصال. عرض آخر القيم المعروفة.",
+  "fetch_data_error": "تعذر جلب البيانات. عرض آخر القيم المعروفة.",
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "english": "الإنجليزية",
+  "arabic": "العربية",
+  "automation": "التشغيل الآلي",
+  "charts": "الرسوم البيانية",
+  "relay_control": "التحكم في المرحلات",
+  "relay": "المرحل {number}"
+}

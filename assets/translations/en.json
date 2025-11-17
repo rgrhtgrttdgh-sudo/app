@@ -1,0 +1,18 @@
+{
+  "real_time_sensor": "Real-time Sensor",
+  "temperature": "Temperature",
+  "humidity": "Humidity",
+  "device_time": "Device Time: {time}",
+  "last_update": "Last Update: {time}",
+  "no_initial_data": "No initial sensor data found. Waiting for real-time updates...",
+  "connection_timed_out": "Connection timed out. Displaying last known values.",
+  "fetch_data_error": "Couldn't fetch data. Displaying last known values.",
+  "settings": "Settings",
+  "language": "Language",
+  "english": "English",
+  "arabic": "Arabic",
+  "automation": "Automation",
+  "charts": "Charts",
+  "relay_control": "Relay Control",
+  "relay": "Relay {number}"
+}
