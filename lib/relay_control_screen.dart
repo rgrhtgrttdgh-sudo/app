@@ -1,7 +1,12 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:developer' as developer;
+import 'package:easy_localization/easy_localization.dart';
+import 'relay_name_provider.dart';
+import 'sensor_automation_screen.dart'; // Import the new screen
 
 class RelayControlScreen extends StatefulWidget {
   const RelayControlScreen({super.key});
@@ -140,93 +145,110 @@ class _RelayControlScreenState extends State<RelayControlScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Relay Control', style: GoogleFonts.oswald()),
+        title: Text('relay_control'.tr(), style: GoogleFonts.oswald()),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.auto_awesome),
+            tooltip: 'Sensor Automation'.tr(),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SensorAutomationScreen()),
+              );
+            },
+          ),
+        ],
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _errorMessage != null
               ? Center(child: Text(_errorMessage!))
-              : GridView.count(
-                  crossAxisCount: 2, // 2 columns
-                  padding: const EdgeInsets.all(16),
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
-                  children: [
-                    _buildRelayCard('Channel 1', _channel1, 1, Icons.lightbulb_outline),
-                    _buildRelayCard('Channel 2', _channel2, 2, Icons.lightbulb_outline),
-                    _buildRelayCard('Channel 3', _channel3, 3, Icons.lightbulb_outline),
-                    _buildRelayCard('Channel 4', _channel4, 4, Icons.lightbulb_outline),
-                  ],
+              : Consumer<RelayNameProvider>(
+                  // Consume the provider to get names
+                  builder: (context, nameProvider, child) {
+                    return GridView.count(
+                      crossAxisCount: 2, // 2 columns
+                      padding: const EdgeInsets.all(16),
+                      mainAxisSpacing: 16,
+                      crossAxisSpacing: 16,
+                      children: [
+                        _buildRelayCard(nameProvider.getRelayName(1), _channel1, 1, Icons.lightbulb_outline),
+                        _buildRelayCard(nameProvider.getRelayName(2), _channel2, 2, Icons.lightbulb_outline),
+                        _buildRelayCard(nameProvider.getRelayName(3), _channel3, 3, Icons.lightbulb_outline),
+                        _buildRelayCard(nameProvider.getRelayName(4), _channel4, 4, Icons.lightbulb_outline),
+                      ],
+                    );
+                  },
                 ),
     );
   }
 
   Widget _buildRelayCard(String title, bool value, int channel, IconData icon) {
-  final bool isActive = value;
+    final bool isActive = value;
 
-  return GestureDetector(
-    onTap: () => _handleRelayToggle(channel, !value),
-    child: AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: isActive
-            ? const LinearGradient(
-                colors: [Colors.yellow, Colors.orange],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              )
-            : const LinearGradient(
-                colors: [Colors.grey, Colors.black12],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-        boxShadow: [
-          BoxShadow(
-            color: isActive ? Colors.yellow.withAlpha((255 * 0.5).round()) : Colors.black26,
-            blurRadius: 12,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            icon,
-            size: 60,
-            color: isActive ? Colors.yellowAccent : Colors.grey.shade700,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            title,
-            style: GoogleFonts.roboto(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: isActive ? Colors.white : Colors.grey.shade800,
+    return GestureDetector(
+      onTap: () => _handleRelayToggle(channel, !value),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: isActive
+              ? const LinearGradient(
+                  colors: [Colors.yellow, Colors.orange],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )
+              : const LinearGradient(
+                  colors: [Colors.grey, Colors.black12],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+          boxShadow: [
+            BoxShadow(
+              color: isActive ? Colors.yellow.withAlpha((255 * 0.5).round()) : Colors.black26,
+              blurRadius: 12,
+              offset: const Offset(0, 6),
             ),
-          ),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            decoration: BoxDecoration(
-              color: isActive ? Colors.yellow.shade700 : Colors.grey.shade400,
-              borderRadius: BorderRadius.circular(12),
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              size: 60,
+              color: isActive ? Colors.yellowAccent : Colors.grey.shade700,
             ),
-            child: Text(
-              isActive ? 'ON' : 'OFF',
+            const SizedBox(height: 16),
+            Text(
+              title,
               style: GoogleFonts.roboto(
-                fontSize: 14,
+                fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: isActive ? Colors.black : Colors.white,
+                color: isActive ? Colors.white : Colors.grey.shade800,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              decoration: BoxDecoration(
+                color: isActive ? Colors.yellow.shade700 : Colors.grey.shade400,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                isActive ? 'on'.tr() : 'off'.tr(),
+                style: GoogleFonts.roboto(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: isActive ? Colors.black : Colors.white,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
-}
-
+    );
+  }
 }

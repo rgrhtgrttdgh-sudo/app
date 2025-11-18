@@ -1,0 +1,6 @@
+targets:
+  $default:
+    builders:
+      easy_localization_loader:json:
+        options:
+          path: "assets/translations"

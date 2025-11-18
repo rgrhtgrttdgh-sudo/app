@@ -22,14 +22,18 @@ dependencies:
   provider: ^6.1.5+1
   fl_chart: ^1.1.1 # I am adding this dependency
   google_fonts: ^6.3.2
+  vosk_flutter_2: ^1.0.5
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  build_runner: ^2.4.11
+  easy_localization_loader: ^2.0.2
 
 flutter:
   uses-material-design: true
 
   assets:
     - assets/translations/
+    - assets/models/
