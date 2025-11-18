@@ -1,5 +1,4 @@
 
-import 'package:flutter/material.dart';
 
 // Enum for the sensor type
 enum SensorType { temperature, humidity }

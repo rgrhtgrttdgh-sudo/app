@@ -8,7 +8,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:vosk_flutter_2/vosk_flutter_2.dart';
 
 import 'app_drawer.dart';
 import 'automation_screen.dart';
